@@ -1,0 +1,23 @@
+digraph Szlaban {
+    layout = neato
+    splines = true
+    sep = "+12"
+    node [shape = circle, fontname = Arial, fontsize = 12, width = 1.45, fixedsize = true, style = filled, fillcolor = "#F1F1F1", color = "#181818"]
+    edge [fontname = Arial, fontsize = 13, arrowsize = 0.8, color = "#181818"]
+
+    start [shape = point, width = 0.01, height = 0.01, style = invis, label = "", pos = "0,8.2!"]
+    OTWARTY [pos = "0,6!"]
+    OPUSZCZANIE [pos = "5,6!"]
+    "ZAMKNIĘTY" [pos = "5,0!"]
+    PODNOSZENIE [pos = "0,0!"]
+    USZKODZONY [pos = "2.5,3!"]
+
+    start -> OTWARTY
+    OTWARTY -> OPUSZCZANIE [label = "Zamknij"]
+    OPUSZCZANIE -> "ZAMKNIĘTY" [label = "Dół"]
+    OPUSZCZANIE -> USZKODZONY [label = "Tsz"]
+    "ZAMKNIĘTY" -> PODNOSZENIE [label = "Otwórz"]
+    PODNOSZENIE -> OTWARTY [label = "Góra"]
+    PODNOSZENIE:n -> USZKODZONY:w [label = "Tsz"]
+    USZKODZONY:s -> PODNOSZENIE:e [label = "Otwórz"]
+}

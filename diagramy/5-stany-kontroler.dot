@@ -1,0 +1,25 @@
+digraph Kontroler {
+    layout = neato
+    splines = true
+    sep = "+12"
+    node [shape = circle, fontname = Arial, fontsize = 12, width = 1.45, fixedsize = true, style = filled, fillcolor = "#F1F1F1", color = "#181818"]
+    edge [fontname = Arial, fontsize = 13, arrowsize = 0.8, color = "#181818"]
+
+    start [shape = point, width = 0.01, height = 0.01, style = invis, label = "", pos = "0,8.2!"]
+    BEZCZYNNY [pos = "0,6!"]
+    ZAMYKANIE [pos = "5,6!"]
+    "ZAMKNIĘTY" [pos = "5,0!"]
+    OTWIERANIE [pos = "0,0!"]
+    ZABLOKOWANY [pos = "2.5,3!"]
+
+    start -> BEZCZYNNY
+    BEZCZYNNY -> ZAMYKANIE [label = "Zgłoszenie"]
+    ZAMYKANIE -> "ZAMKNIĘTY" [label = "Zamknięty"]
+    ZAMYKANIE -> ZABLOKOWANY [label = "Awaria"]
+    "ZAMKNIĘTY" -> "ZAMKNIĘTY" [label = "Zgłoszenie\nPrzejechał [pociągi ≠ {}]"]
+    "ZAMKNIĘTY" -> OTWIERANIE [label = "Przejechał [pociągi = {}]"]
+    OTWIERANIE -> BEZCZYNNY [label = "Otwarty"]
+    OTWIERANIE:n -> ZABLOKOWANY:w [label = "Awaria", labelfloat = false]
+    ZABLOKOWANY:s -> OTWIERANIE:e [label = "Naprawiono"]
+    ZABLOKOWANY -> ZABLOKOWANY [label = "Zgłoszenie"]
+}

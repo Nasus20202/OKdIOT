@@ -1,0 +1,87 @@
+@startuml 2-kontroler
+!include styl.iuml
+group Proces Kontroler {
+    note
+        DCL
+        nr Natural
+        pociągi Powerset(Natural)
+        zgłaszający PId
+    end note
+
+    split
+        -[hidden]->
+        :                        ;
+        :BEZCZYNNY;
+        :Zgłoszenie(nr); <<input>>
+        :zgłaszający := SENDER; <<task>>
+        :Zamknij; <<output>>
+        :ZAMYKANIE;
+        -[hidden]->
+        :ZABLOKOWANY;
+        split
+            :Zgłoszenie; <<input>>
+            :Stój TO SENDER; <<output>>
+            :-;
+            detach
+        split again
+            :Naprawiono; <<input>>
+            :Otwórz; <<output>>
+            :OTWIERANIE;
+            detach
+        end split
+    split again
+        -[hidden]->
+        :ZAMYKANIE;
+        split
+            :Zamknięty; <<input>>
+            :pociągi := {nr}; <<task>>
+            :Zgoda TO zgłaszający; <<output>>
+            :ZAMKNIĘTY;
+            kill
+        split again
+            :Awaria; <<input>>
+            :Stój TO zgłaszający; <<output>>
+            :ZABLOKOWANY;
+            kill
+        split again
+            :Zgłoszenie; <<save>>
+            kill
+        end split
+        -[hidden]->
+        :OTWIERANIE;
+        split
+            :Otwarty; <<input>>
+            :BEZCZYNNY;
+            detach
+        split again
+            :Awaria; <<input>>
+            :ZABLOKOWANY;
+            detach
+        split again
+            :Zgłoszenie; <<save>>
+            detach
+        end split
+    split again
+        -[hidden]->
+        :ZAMKNIĘTY;
+        split
+            :Zgłoszenie(nr); <<input>>
+            :pociągi := pociągi + {nr}; <<task>>
+            :Zgoda TO SENDER; <<output>>
+            :-;
+            detach
+        split again
+            :Przejechał(nr); <<input>>
+            :pociągi := pociągi - {nr}; <<task>>
+            if (pociągi = {}) then (T)
+                :Otwórz; <<output>>
+                :OTWIERANIE;
+                detach
+            else (N)
+                :-;
+                detach
+            endif
+        end split
+    end split
+}
+@enduml

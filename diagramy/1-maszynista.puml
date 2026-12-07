@@ -1,0 +1,56 @@
+@startuml 1-maszynista
+!include styl.iuml
+group Proces Maszynista {
+    note
+        DCL
+        nr Natural
+        T Timer
+        to Duration = 30s
+    end note
+
+    split
+        -[hidden]->
+        :                        ;
+        :SPOCZYNEK;
+        :Przed_przejazdem; <<input>>
+        :Zgłoszenie(nr); <<output>>
+        :set(now+to, T); <<task>>
+        :OCZEKIWANIE;
+        -[hidden]->
+        :PRZEJAZD;
+        :Za_przejazdem; <<input>>
+        :Przejechał(nr); <<output>>
+        :SPOCZYNEK;
+        detach
+    split again
+        -[hidden]->
+        :OCZEKIWANIE;
+        split
+            :Zgoda; <<input>>
+            :reset(T); <<task>>
+            :PRZEJAZD;
+            detach
+        split again
+            :Stój, T; <<input>>
+            :set(now+to, T); <<task>>
+            :ZATRZYMANY;
+            detach
+        end split
+    split again
+        -[hidden]->
+        :ZATRZYMANY;
+        split
+            :Zgoda; <<input>>
+            :reset(T); <<task>>
+            :PRZEJAZD;
+            detach
+        split again
+            :T; <<input>>
+            :Zgłoszenie(nr); <<output>>
+            :set(now+to, T); <<task>>
+            :-;
+            detach
+        end split
+    end split
+}
+@enduml

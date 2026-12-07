@@ -1,0 +1,21 @@
+digraph Maszynista {
+    layout = neato
+    splines = true
+    sep = "+12"
+    node [shape = circle, fontname = Arial, fontsize = 12, width = 1.45, fixedsize = true, style = filled, fillcolor = "#F1F1F1", color = "#181818"]
+    edge [fontname = Arial, fontsize = 13, arrowsize = 0.8, color = "#181818"]
+
+    start [shape = point, width = 0.01, height = 0.01, style = invis, label = "", pos = "0,7.2!"]
+    SPOCZYNEK [pos = "0,5!"]
+    OCZEKIWANIE [pos = "5,5!"]
+    ZATRZYMANY [pos = "5,0!"]
+    PRZEJAZD [pos = "0,0!"]
+
+    start -> SPOCZYNEK
+    SPOCZYNEK -> OCZEKIWANIE [label = "Przed_przejazdem"]
+    OCZEKIWANIE:sw -> PRZEJAZD:ne [label = "Zgoda"]
+    OCZEKIWANIE -> ZATRZYMANY [label = "Stój\nT"]
+    ZATRZYMANY -> ZATRZYMANY [label = "T"]
+    ZATRZYMANY -> PRZEJAZD [label = "Zgoda"]
+    PRZEJAZD -> SPOCZYNEK [label = "Za_przejazdem"]
+}

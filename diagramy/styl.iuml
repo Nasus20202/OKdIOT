@@ -1,0 +1,4 @@
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam conditionStyle InsideDiamond

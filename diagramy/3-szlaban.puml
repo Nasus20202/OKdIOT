@@ -1,0 +1,61 @@
+@startuml 3-szlaban
+!include styl.iuml
+group Proces Szlaban {
+    note
+        DCL
+        Tsz Timer
+        tsz Duration = 8s
+    end note
+
+    split
+        -[hidden]->
+        :                        ;
+        :OTWARTY;
+        :Zamknij; <<input>>
+        :set(now+tsz, Tsz); <<task>>
+        :OPUSZCZANIE;
+        -[hidden]->
+        :ZAMKNIĘTY;
+        :Otwórz; <<input>>
+        :set(now+tsz, Tsz); <<task>>
+        :PODNOSZENIE;
+        detach
+    split again
+        -[hidden]->
+        :OPUSZCZANIE;
+        split
+            :Dół; <<input>>
+            :reset(Tsz); <<task>>
+            :Zamknięty; <<output>>
+            :ZAMKNIĘTY;
+            kill
+        split again
+            :Tsz; <<input>>
+            :Awaria; <<output>>
+            :USZKODZONY;
+            kill
+        end split
+        -[hidden]->
+        :USZKODZONY;
+        :Otwórz; <<input>>
+        :set(now+tsz, Tsz); <<task>>
+        :PODNOSZENIE;
+        detach
+    split again
+        -[hidden]->
+        :PODNOSZENIE;
+        split
+            :Góra; <<input>>
+            :reset(Tsz); <<task>>
+            :Otwarty; <<output>>
+            :OTWARTY;
+            detach
+        split again
+            :Tsz; <<input>>
+            :Awaria; <<output>>
+            :USZKODZONY;
+            detach
+        end split
+    end split
+}
+@enduml

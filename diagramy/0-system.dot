@@ -1,0 +1,31 @@
+digraph System {
+    label = "System Przejazd"
+    labelloc = t
+    labeljust = l
+    fontname = Arial
+    fontsize = 16
+    nodesep = 0.9
+    ranksep = 0.6
+    node [fontname = Arial, fontsize = 14, style = filled, fillcolor = "#F1F1F1", color = "#181818"]
+    edge [fontname = Arial, fontsize = 13, arrowsize = 0.8, color = "#181818"]
+
+    eM [shape = point, style = invis]
+    eK [shape = point, style = invis]
+    eS [shape = point, style = invis]
+
+    M [shape = octagon, label = "MASZYNISTA", width = 1.7, height = 1.7, fixedsize = true]
+    K [shape = octagon, label = "KONTROLER", width = 1.7, height = 1.7, fixedsize = true]
+    S [shape = octagon, label = "SZLABAN", width = 1.7, height = 1.7, fixedsize = true]
+
+    { rank = same; eM; eK; eS }
+    { rank = same; M; K; S }
+
+    eM -> M [label = <<table border="0" cellspacing="0" cellpadding="3"><tr><td sides="LTB" border="1" width="5"></td><td>Przed_przejazdem<br/>Za_przejazdem</td><td sides="RTB" border="1" width="5"></td></tr></table>>]
+    eK -> K [label = <<table border="0" cellspacing="0" cellpadding="3"><tr><td sides="LTB" border="1" width="5"></td><td>Naprawiono</td><td sides="RTB" border="1" width="5"></td></tr></table>>]
+    eS -> S [label = <<table border="0" cellspacing="0" cellpadding="3"><tr><td sides="LTB" border="1" width="5"></td><td>Dół<br/>Góra</td><td sides="RTB" border="1" width="5"></td></tr></table>>]
+
+    M -> K [label = <<table border="0" cellspacing="0" cellpadding="3"><tr><td sides="LTB" border="1" width="5"></td><td>Zgłoszenie(nr)<br/>Przejechał(nr)</td><td sides="RTB" border="1" width="5"></td></tr></table>>]
+    K -> M [label = <<table border="0" cellspacing="0" cellpadding="3"><tr><td sides="LTB" border="1" width="5"></td><td>Zgoda<br/>Stój</td><td sides="RTB" border="1" width="5"></td></tr></table>>]
+    K -> S [label = <<table border="0" cellspacing="0" cellpadding="3"><tr><td sides="LTB" border="1" width="5"></td><td>Zamknij<br/>Otwórz</td><td sides="RTB" border="1" width="5"></td></tr></table>>]
+    S -> K [label = <<table border="0" cellspacing="0" cellpadding="3"><tr><td sides="LTB" border="1" width="5"></td><td>Zamknięty<br/>Otwarty<br/>Awaria</td><td sides="RTB" border="1" width="5"></td></tr></table>>]
+}
